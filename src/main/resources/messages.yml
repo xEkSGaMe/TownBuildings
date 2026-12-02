@@ -494,13 +494,13 @@ holy-sites:
     lore:
       site:   "<!italic><gray>Священное место: {icon-color}{site}"
       accent: "<!italic><gray>Хранит печать древнего святилища"
-      hint:   "<!italic><dark_gray>Используется в /tbuildings holy"
+      hint:   "<!italic><dark_gray>Используется в /t holy"
     ancient:
       name: "<!italic><gradient:#5eead4:#0f766e><bold>Древний Свиток</bold></gradient>"
       lore:
         site:   "<!italic><gray>Священное место: {icon-color}{site}"
         accent: "<!italic><gray>Хранит печать забытой эпохи"
-        hint:   "<!italic><dark_gray>Используется в /tbuildings holy"
+        hint:   "<!italic><dark_gray>Используется в /t holy"
 
   effect:
     dodge: "<!italic><aqua>✦ Уклонение!"

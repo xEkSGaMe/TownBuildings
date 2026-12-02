@@ -17,7 +17,7 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * Главное меню /tbuildings builds.
+ * Главное меню /t builds (и /town builds).
  *
  * WND — иконка world_wonders теперь открывает WonderMenu (если
  *       features.wonders = true).

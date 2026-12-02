@@ -10,8 +10,8 @@ import ru.example.cloudcore.cache.CacheWarmup;
 import ru.example.cloudcore.cache.TownCache;
 import ru.example.cloudcore.command.AdminCommand;
 import ru.example.cloudcore.command.BottleCommand;
-import ru.example.cloudcore.command.TCommand;
 import ru.example.cloudcore.command.TbCommand;
+import ru.example.cloudcore.command.TownySubcommands;
 import ru.example.cloudcore.config.*;
 import ru.example.cloudcore.database.DatabaseManager;
 import ru.example.cloudcore.database.MigrationRunner;
@@ -22,7 +22,6 @@ import ru.example.cloudcore.gui.holder.StockMenuHolder;
 import ru.example.cloudcore.gui.menu.CityInventoryMenu;
 import ru.example.cloudcore.gui.menu.CityStockMenu;
 import ru.example.cloudcore.gui.session.PageSessionRegistry;
-import ru.example.cloudcore.institutes.command.CommandInterceptor;
 import ru.example.cloudcore.institutes.command.InstitutesCommand;
 import ru.example.cloudcore.institutes.config.InstitutesConfigManager;
 import ru.example.cloudcore.institutes.config.InstitutesMessages;
@@ -111,6 +110,7 @@ public final class CloudCorePlugin extends JavaPlugin {
 
     private CompletableFuture<Void> cacheWarmupFuture = CompletableFuture.completedFuture(null);
     private final AtomicBoolean commandsRegistered = new AtomicBoolean(false);
+    private TownySubcommands townySubcommands;
 
     @Override
     public void onEnable() {
@@ -135,13 +135,16 @@ public final class CloudCorePlugin extends JavaPlugin {
         this.institutesConfig = new InstitutesConfigManager(this); this.institutesConfig.load();
         this.institutesMessages = new InstitutesMessages(this);
 
+        // /t и /town — подкоманды через Towny, чтобы работали его подсказки.
+        this.townySubcommands = new TownySubcommands(this);
+        this.townySubcommands.register();
+
         this.buildingRegistry = new BuildingDefinitionRegistry(this); this.buildingRegistry.load();
         this.wonderRegistry = new WonderRegistry(this); this.wonderRegistry.load();
         this.holySiteRegistry = new HolySiteRegistry(this); this.holySiteRegistry.load();
         this.blockPlaceTracker = new BlockPlaceTracker(this);
 
         getServer().getPluginManager().registerEvents(new InstituteMenuListener(this), this);
-        getServer().getPluginManager().registerEvents(new CommandInterceptor(this), this);
         getServer().getPluginManager().registerEvents(new InstitutesPlayerListener(this), this);
         getServer().getPluginManager().registerEvents(new ReligionBonusListener(this), this);
 
@@ -151,6 +154,7 @@ public final class CloudCorePlugin extends JavaPlugin {
 
     @Override
     public void onDisable() {
+        if (townySubcommands != null) { townySubcommands.unregister(); townySubcommands = null; }
         if (townSyncTask != null) townSyncTask.stop();
         if (inventorySessions != null) { inventorySessions.stopSweep(); inventorySessions.flushAllSync(); inventorySessions.dropAllSessions(); }
         if (stockSessions != null) { stockSessions.stopSweep(); stockSessions.flushAllSync(); stockSessions.dropAllSessions(); }
@@ -362,7 +366,6 @@ public final class CloudCorePlugin extends JavaPlugin {
     private void registerCommandsCore(CommandRegisterFn reg) {
         if (!commandsRegistered.compareAndSet(false, true)) return;
         reg.register(new TbCommand(this, buildingRegistry, buildingService).build(), "CloudCore: debug-команды", List.of());
-        reg.register(new TCommand(this).buildUnder("tbuildings"), "CloudCore: меню города", List.of());
         reg.register(new BottleCommand(this).build(), "CloudCore: библиотека — обмен опыта", List.of());
         if (getConfigManager().features().adminCommands()) {
             reg.register(new AdminCommand(this).build(), "CloudCore: админ-команды", List.of("tbadmin"));

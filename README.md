@@ -82,14 +82,20 @@
 
 | Команда | Описание | Право |
 |---|---|---|
-| `/tbuildings builds` | Меню построек города | `townbuildings.builds` |
-| `/tbuildings inventory` | Склад города (GUI) | `townbuildings.inventory` |
-| `/tbuildings stock` | Хранилище ресурсов (GUI) | `townbuildings.stock` |
+| `/t builds` (`/town builds`) | Меню построек города | `townbuildings.builds` |
+| `/t inventory`, `/t inv` (`/town ...`) | Склад города (GUI) | `townbuildings.inventory` |
+| `/t stock` (`/town stock`) | Хранилище ресурсов (GUI) | `townbuildings.stock` |
+| `/t holy` (`/town holy`) | Священные места | `townbuildings.holy` |
+| `/t wonders` (`/town wonders`) | Чудеса света | `townbuildings.wonders` |
+| `/t religion` (`/town religion`) | Выбор религии | `institutes.open` / `institutes.admin` |
+| `/t form` (`/town form`) | Выбор формы правления | `institutes.open` / `institutes.admin` |
+| `/t ideology` (`/town ideology`) | Выбор идеологии | `institutes.open` / `institutes.admin` |
 | `/bottle get max` | Обмен опыта на пузырьки по числу пустых бутылок (Библиотека II) | `townbuildings.bottle` |
 | `/bottle get {кол-во}` | Обмен заданного количества опыта на пузырьки опыта | `townbuildings.bottle` |
 
-> ⚠️ Корень `/t` принадлежит Towny — плагин регистрирует только `/tbuildings`,
-> чтобы не затирать подкоманды Towny (`new`, `spawn`, `claim`, `deposit`, ...).
+> ✅ Команды города зарегистрированы как подкоманды Towny через
+> `TownyCommandAddonAPI`. Они работают и как `/t ...`, и как `/town ...`.
+> Подкоманды, на которые у игрока нет права, скрываются из tab-completion.
 
 ### Администраторы (`/tbadmin`, алиас `tadmin`)
 
@@ -145,7 +151,7 @@ mint:
 ru.example.cloudcore
 ├── TownBuildingsPlugin.java   # точка входа, регистрация команд и сервисов
 ├── cache/                     # кэш городских данных (TTL, прогрев при старте)
-├── command/                   # Brigadier-команды: /tbuildings, /tbadmin, /tb
+├── command/                   # подкоманды Towny (/t, /town), /tbadmin, /tb
 ├── config/                    # загрузчики config/buildings/messages, реестр зданий
 ├── database/                  # DatabaseManager (HikariCP), MigrationRunner, DAO, модели
 ├── gui/                       # MenuManager, меню, holders, сессии страниц, ItemBuilder
